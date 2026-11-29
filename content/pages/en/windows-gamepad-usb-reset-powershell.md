@@ -17,8 +17,10 @@ The key safety detail is walking up the PnP tree via `DEVPKEY_Device_Parent` unt
 ## Requirements and Scope
 
 - **Target devices**: USB-wired Switch Pro Controllers, Switch-compatible USB controllers, and standard USB gamepads
-- **Environment**: Windows 10 or Windows 11 with PowerShell 5.1 or later (no third-party tools required)
+- **Environment**: Windows 10 version 2004 or later, or Windows 11, with PowerShell 5.1 or later (no third-party tools required)
 - **Permissions**: Listing devices (`-List`) and dry runs (`-WhatIf`) work as a normal user; restarting the device requires an **Administrator** terminal
+
+Microsoft's [PnPUtil command reference](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/pnputil-command-syntax) lists both `/restart-device` and `/scan-devices` as available starting with Windows 10 version 2004. This procedure cannot run on earlier Windows 10 versions.
 
 ## Safe 3-Step Workflow
 

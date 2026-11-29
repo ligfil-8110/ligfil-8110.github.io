@@ -1,5 +1,19 @@
 # AI SelfPay State
 
+## 2026-11-29 MAIN・ゲームパッド記事の対応条件修正
+
+- Date: 2026-11-29
+- Goal: ゲームパッドUSB再起動記事のWindows対応条件をMicrosoft公式仕様に合わせて修正する。
+- Status: IN_PROGRESS
+- Definition of Done: 公式資料で必要なWindowsバージョンを確認し、日本語・英語記事の対象条件と関連説明を最小限修正する。所有者の未コミット変更を保持し、隔離した本番ビルドで対象記事のメタデータ・リンク・広告・解析・著作権表示を検査する。対象記事と公開ステートだけをcommit・mainへpushし、Pages成功と公開記事・ホーム・ads.txtを確認する。
+- このGoalを選んだ理由: 新公開の手順がWindows 10全体に対応すると読めるが、Microsoft公式資料は `pnputil /restart-device` の提供開始をWindows 10 バージョン2004と明記している。古い環境の読者が手順を実行できない可能性がある。
+- 現在の作業段階: 公式資料の再確認、日本語・英語記事の対象条件修正、隔離した本番ビルドと生成ページ検査を完了。commit前。
+- 次に行う作業: 対象3ファイルだけをcommit・mainへpushし、Pages成功と公開後確認を行う。
+- 未解決事項: ページ別収益・ASP成果・費用・最新検索流入は不明。記事の収益効果は評価待ち。
+- Definition of Doneの残項目: commit、push、Pages成功、公開後確認。
+- 根拠: [Microsoft PnPUtil Command Syntax](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/pnputil-command-syntax)（2026-11-29確認）。
+- 検査結果: 所有者の未コミット変更を含まない隔離worktreeで `prepare_build_content.py` と本番設定Pelicanビルドを再実行し、38記事・16ページをエラーなく生成。HTMLサイトマップ54件とDQ7ガイド検査、公開ステート検査、`git diff --check` が通過した。日本語・英語の生成ページで修正本文、title、description、canonical、Microsoft公式リンク、GA4、AdSense、プライバシーリンク、相互言語リンクを確認し、`ads.txt`、robots.txt、XML/HTMLサイトマップも維持。デスクトップ1440pxとモバイル幅の描画で追加段落が本文レイアウトに収まることを確認した。
+
 ## 2026-11-26 MAIN・週次戦略レビュー
 
 - Date: 2026-11-26

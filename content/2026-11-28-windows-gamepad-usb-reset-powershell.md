@@ -15,8 +15,10 @@ Windows PCにUSB接続したSwitch用Proコントローラーやゲームパッ�
 このスクリプト（PowerShell 5.1以降）は、Windowsに標準搭載されているPnP管理コマンドと `pnputil.exe` だけで動作し、追加ソフトは不要です。
 
 - **対象**：USB有線接続のSwitch Proコントローラー、スイッチ風USBコントローラー、各種USBゲームパッド
-- **実行環境**：Windows 10 / 11 の PowerShell 5.1以降
+- **実行環境**：Windows 10 バージョン2004以降、またはWindows 11。PowerShell 5.1以降
 - **権限**：一覧表示（`-List`）と事前確認（`-WhatIf`）は通常権限でも可能、実際のリセット実行には**管理者として実行したターミナル**が必要
+
+`pnputil /restart-device` と `/scan-devices` は[Microsoft公式のPnPUtilコマンド一覧](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/pnputil-command-syntax)によると、Windows 10 バージョン2004から使えます。それより古いWindows 10では、この手順を実行できません。
 
 ## まず確認する安全な実行ステップ
 
