@@ -1,5 +1,6 @@
 Title: WindowsでProコントローラー等のUSB接続を抜き差しせずリセットするPowerShell手順
 Date: 2026-11-28 21:10
+Modified: 2026-12-04
 Category: 技術メモ
 Tags: Windows, PowerShell, PC, ゲーム, トラブルシューティング
 Slug: windows-gamepad-usb-reset-powershell
@@ -250,16 +251,16 @@ Write-Host ('Detected: {0}' -f $selected.FriendlyName)
 Write-Host ('PnP ID: {0}' -f $selected.InstanceId)
 Write-Host ('Restart target: {0}' -f $restartInstanceId)
 
-if (-not (Test-IsAdministrator)) {
-    throw 'Administrator rights are required. Open Terminal as Administrator and run this script again.'
-}
-
-$pnpUtilPath = Join-Path $env:SystemRoot 'System32\pnputil.exe'
-if (-not (Test-Path -LiteralPath $pnpUtilPath)) {
-    throw "PnPUtil was not found: $pnpUtilPath"
-}
-
 if ($PSCmdlet.ShouldProcess($restartInstanceId, 'Restart PnP device')) {
+    if (-not (Test-IsAdministrator)) {
+        throw 'Administrator rights are required. Open Terminal as Administrator and run this script again.'
+    }
+
+    $pnpUtilPath = Join-Path $env:SystemRoot 'System32\pnputil.exe'
+    if (-not (Test-Path -LiteralPath $pnpUtilPath)) {
+        throw "PnPUtil was not found: $pnpUtilPath"
+    }
+
     & $pnpUtilPath /restart-device $restartInstanceId
     if ($LASTEXITCODE -eq 3010) {
         Write-Warning 'Windows accepted the request but requires a system reboot. The device cannot be restarted live with this method.'

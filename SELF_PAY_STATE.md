@@ -1,5 +1,21 @@
 # AI SelfPay State
 
+## 2026-12-04 MAIN・ゲームパッド手順の事前確認修正
+
+- Date: 2026-12-04
+- Goal: ゲームパッドUSB再認識記事の `-WhatIf` 事前確認が通常権限でも成立するよう、掲載スクリプトと説明を一致させる。
+- Status: IN_PROGRESS
+- Definition of Done: 現行コードの管理者判定と `ShouldProcess` の順序を安全な模擬環境で再現し、必要な公式仕様を確認する。日本語・英語記事の掲載コードと説明を必要最小限修正する。所有者の未コミット変更は保持し、隔離した本番ビルド、対象手順・メタデータ・リンク・広告・解析の検査を通す。対象記事と公開ステートだけをcommit・mainへpushし、Pages成功と公開記事・ホーム・ads.txt・sitemap.xmlを確認する。
+- このGoalを選んだ理由: 週次主力のDQ7新規記事は未解決の具体的課題と追加の一次証拠が未確認。CoreBook Xの新しい復旧課題も未確認。一方、ゲームパッド記事では通常権限で `-WhatIf` を使えるという説明と、`ShouldProcess` より前に管理者判定するコードの矛盾を直接確認した。公開中の安全確認を妨げるため優先する。情報記事の信頼性とAdSense経路に関わるが、収益効果は未確認。
+- 候補比較: DQ7の新規実プレイ攻略はAdSenseと既存関連商品導線が仮説で、需要・追加証拠が未確認のため中長期・低確信度、制作中・重複リスク。CoreBook Xの新規機種別復旧は広告・適合商品のASPが仮説で、実機資料はあるが新課題と安全な追加検証が未確認のため中長期・低確信度、制作大・データ消去リスク。ゲームパッドの事前確認修正は公開記事のコードと説明という直接根拠があり、AdSenseとPC記事回遊の信頼を守る施策で即時の読者価値は高確信度、修正小・誤操作リスク低減。ただし増収額は推定しない。
+- 現在の作業段階: 日英記事の修正、模擬再検証、隔離本番ビルド、出力・表示検査、差分・公開ステートの秘密情報検査を完了。commit前。
+- 次に行う作業: 対象3ファイルだけをcommit・mainへpushしてPagesと公開URLを確認する。
+- 未解決事項: ページ別収益、ASP成果・費用、最新検索流入、対象コントローラー実機での再認識結果は不明。再起動の実機試験はこのGoalに含めない。
+- 検証の根拠: 2026-12-04、Windows上のPowerShell 7.6.9でPnP列挙と親IDだけを模擬し、対象記事のコードを非管理者・`-WhatIf` で実行した結果、デバイス再起動前に管理者権限エラーで停止した。実機のデバイス変更は行っていない。[MicrosoftのWhatIf仕様](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_commonparameters?view=powershell-5.1)は処理内容を表示して実行しない動作を説明し、[Get-PnpDeviceProperty](https://learn.microsoft.com/en-us/powershell/module/pnpdevice/get-pnpdeviceproperty)には `-WhatIf` 引数がある。通常実行だけ権限判定を通す配置に修正する。
+- 再検証結果: Windows PowerShell 5.1.26100.10021で日英両記事の掲載コードを抽出し、PnPデバイスと親IDを模擬。通常権限の `-List` と `-WhatIf` は成功し、通常実行は管理者権限エラーで停止。PnPUtil実行は行っていない。対象機器での実際の再認識は未検証。
+- ビルド・表示結果: HEADから隔離した使い捨てworktreeへ対象3ファイルだけ反映し、Pelican 4.11.0.post0の本番設定で38記事・16ページをビルド。HTMLサイトマップとDQ7ガイド検査が成功。日英記事のcanonical・title・description、内部リンク・画像、広告・GA4、privacyリンク、著作権表示、ads.txt・sitemap.xmlを検査。公開済みの同レイアウトを独立したブラウザで1280pxと390px幅で確認し、本文全体の横はみ出しなし。これは表示確認であり、実機動作検証や収益増加の証明ではない。
+- Definition of Doneの残項目: commit、push、Pages・公開後確認。
+
 ## 2026-12-03 MAIN・週次戦略レビュー
 
 - Date: 2026-12-03
