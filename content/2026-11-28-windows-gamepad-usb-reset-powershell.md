@@ -1,6 +1,6 @@
 Title: WindowsでProコントローラー等のUSB接続を抜き差しせずリセットするPowerShell手順
 Date: 2026-11-28 21:10
-Modified: 2026-12-04
+Modified: 2026-12-05
 Category: 技術メモ
 Tags: Windows, PowerShell, PC, ゲーム, トラブルシューティング
 Slug: windows-gamepad-usb-reset-powershell
@@ -33,7 +33,7 @@ Windows PCにUSB接続したSwitch用Proコントローラーやゲームパッ�
 .\reset-gamepad.ps1 -List
 ```
 
-この段階ではデバイスの再起動は一切行われません。`Status`、`Class`、`FriendlyName`、`InstanceId` が一覧で出るので、対象の `FriendlyName` や `InstanceId` を確認します。
+この段階ではデバイスの再起動は一切行われません。`Status`、`Class`、`FriendlyName`、`InstanceId` が一覧で出るので、対象の `FriendlyName` や `InstanceId` を確認します。Switch ProコントローラーのUSB HIDは、表示名が `USB Input Device` のような汎用名でも一覧に含まれます。
 
 ### 2. `-WhatIf` で再起動対象をドライラン確認する
 
@@ -130,8 +130,10 @@ function Show-LikelyGamepads {
 
     $likely = @($Devices | Where-Object {
         $_.Class -in @('HIDClass', 'XboxComposite', 'XnaComposite', 'Bluetooth') -and
-        $_.FriendlyName -and
-        $_.FriendlyName -match '(?i)controller|gamepad|joystick|xbox'
+        (
+            ($_.FriendlyName -and $_.FriendlyName -match '(?i)controller|gamepad|joystick|xbox') -or
+            ($_.Class -eq 'HIDClass' -and $_.InstanceId -match '^HID\\VID_057E&PID_2009\\')
+        )
     })
 
     if ($likely.Count -eq 0) {

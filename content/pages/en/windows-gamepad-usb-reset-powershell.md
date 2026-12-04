@@ -1,6 +1,6 @@
 Title: Reset a USB Gamepad or Switch Pro Controller on Windows with PowerShell (Without Unplugging)
 Date: 2026-11-28 21:10
-Modified: 2026-12-04
+Modified: 2026-12-05
 Category: Tech notes
 Tags: Windows, PowerShell, PC, Games, Troubleshooting
 Slug: windows-gamepad-usb-reset-powershell-en
@@ -33,7 +33,7 @@ First, inspect the gamepads currently visible to Windows without making any chan
 .\reset-gamepad.ps1 -List
 ```
 
-This prints `Status`, `Class`, `FriendlyName`, and `InstanceId` for present devices under `HIDClass`, `XboxComposite`, `XnaComposite`, or `Bluetooth` whose friendly name matches common controller terms.
+This prints `Status`, `Class`, `FriendlyName`, and `InstanceId` for present devices under `HIDClass`, `XboxComposite`, `XnaComposite`, or `Bluetooth` whose friendly name matches common controller terms. A Switch Pro Controller USB HID is also listed when Windows gives it a generic name such as `USB Input Device`.
 
 ### 2. Dry-run the target selection (`-WhatIf`)
 
@@ -105,8 +105,10 @@ function Show-LikelyGamepads {
 
     $likely = @($Devices | Where-Object {
         $_.Class -in @('HIDClass', 'XboxComposite', 'XnaComposite', 'Bluetooth') -and
-        $_.FriendlyName -and
-        $_.FriendlyName -match '(?i)controller|gamepad|joystick|xbox'
+        (
+            ($_.FriendlyName -and $_.FriendlyName -match '(?i)controller|gamepad|joystick|xbox') -or
+            ($_.Class -eq 'HIDClass' -and $_.InstanceId -match '^HID\\VID_057E&PID_2009\\')
+        )
     })
 
     if ($likely.Count -eq 0) {
