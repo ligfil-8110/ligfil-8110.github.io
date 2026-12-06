@@ -1,19 +1,19 @@
 Title: Reset a USB Gamepad or Switch Pro Controller on Windows with PowerShell (Without Unplugging)
 Date: 2026-11-28 21:10
-Modified: 2026-12-05
+Modified: 2026-12-07
 Category: Tech notes
 Tags: Windows, PowerShell, PC, Games, Troubleshooting
 Slug: windows-gamepad-usb-reset-powershell-en
-Summary: Restart only a USB-connected Switch Pro Controller or gamepad on Windows using built-in Get-PnpDevice and pnputil /restart-device without resetting USB hubs or unplugging the cable.
+Summary: Use Windows Get-PnpDevice and pnputil /restart-device to try restarting a USB gamepad without unplugging it, with checks against selecting a USB hub by mistake.
 Lang: en
 URL: en/windows-gamepad-usb-reset-powershell.html
 Save_as: en/windows-gamepad-usb-reset-powershell.html
 ja_url: windows-gamepad-usb-reset-powershell.html
 en_article: true
 
-If a USB-connected Switch Pro Controller or PC gamepad needs to be re-initialized on Windows, you do not always have to physically unplug and replug the cable. Built-in Windows PowerShell (`Get-PnpDevice` and `Get-PnpDeviceProperty`) combined with `pnputil /restart-device` can restart **only the controller's own USB device node**.
+If a USB-connected Switch Pro Controller or PC gamepad needs to be re-initialized on Windows, you can try restarting its USB device node without physically unplugging the cable. The script combines built-in Windows PowerShell (`Get-PnpDevice` and `Get-PnpDeviceProperty`) with `pnputil /restart-device`.
 
-The key safety detail is walking up the PnP tree via `DEVPKEY_Device_Parent` until reaching the nearest `USB\VID_...&PID_...` device, while explicitly stopping before `USB\ROOT_HUB` or `PCI\` nodes so your keyboard, mouse, and other hub devices stay connected.
+The script walks up the PnP tree via `DEVPKEY_Device_Parent` until it reaches the nearest `USB\VID_...&PID_...` device. It stops before `USB\ROOT_HUB` or `PCI\` nodes and refuses a directly supplied USB hub ID. Candidate selection and dry runs were checked with simulated devices; a live Switch Pro Controller restart has not been verified.
 
 ## Requirements and Scope
 
@@ -33,7 +33,7 @@ First, inspect the gamepads currently visible to Windows without making any chan
 .\reset-gamepad.ps1 -List
 ```
 
-This prints `Status`, `Class`, `FriendlyName`, and `InstanceId` for present devices under `HIDClass`, `XboxComposite`, `XnaComposite`, or `Bluetooth` whose friendly name matches common controller terms. A Switch Pro Controller USB HID is also listed when Windows gives it a generic name such as `USB Input Device`.
+This prints `Status`, `Class`, `FriendlyName`, and `InstanceId` for present devices under `HIDClass`, `XboxComposite`, `XnaComposite`, or `Bluetooth` whose friendly name matches common controller terms. Only candidates shown by `-List` can be selected with `-InstanceId`. A Switch Pro Controller USB HID is also listed when Windows gives it a generic name such as `USB Input Device`.
 
 ### 2. Dry-run the target selection (`-WhatIf`)
 
@@ -57,12 +57,12 @@ Once `Restart target` shows the expected `USB\VID_...&PID_...` ID, open Terminal
 .\reset-gamepad.ps1
 ```
 
-You can also target another controller name with `-Name "USB Gamepad"` or pass `-InstanceId`. After `pnputil /restart-device` succeeds, the script waits 700 ms and calls `pnputil /scan-devices` to re-enumerate the device.
+You can also target another controller name with `-Name "USB Gamepad"` or pass `-InstanceId`. After `pnputil /restart-device` succeeds, the script waits 700 ms and requests a scan with `pnputil /scan-devices`. Check Windows afterward to confirm the controller was actually detected again.
 
 ## Safety Guardrails Built Into the Script
 
-1. **Refuses ambiguous matches**: Zero matches or multiple matches abort execution instead of guessing.
-2. **Never touches hubs or host controllers**: `Find-NearestUsbDevice` climbs at most 10 levels, returns as soon as it sees `^USB\\VID_[0-9A-F]{4}&PID_[0-9A-F]{4}`, and breaks immediately on `USB\ROOT_HUB` or `PCI\`.
+1. **Refuses unlisted devices and ambiguous matches**: `-Name` and `-InstanceId` only select gamepad candidates shown by `-List`. Zero matches or multiple matches abort execution; passing a USB hub ID directly does not restart it.
+2. **Stops before root hubs and host controllers**: `Find-NearestUsbDevice` climbs at most 10 levels, returns as soon as it sees `^USB\\VID_[0-9A-F]{4}&PID_[0-9A-F]{4}`, and breaks on `USB\ROOT_HUB` or `PCI\`. Check the displayed target before running the command.
 3. **USB Switch Pro HID fallback**: Some Switch-compatible controllers expose a generic HID friendly name; when searching with the default `-Name 'Pro Controller'`, the script also checks `HID\VID_057E&PID_2009\`.
 4. **Handles exit code `3010`**: If Windows requires a full system reboot instead of a live restart, `pnputil` exit code `3010` surfaces as a clear warning.
 
@@ -100,16 +100,23 @@ function Get-PresentDevices {
     return @(Get-PnpDevice -PresentOnly)
 }
 
+function Test-LikelyGamepad {
+    param([Parameter(Mandatory)][object] $Device)
+
+    if ($Device.Class -notin @('HIDClass', 'XboxComposite', 'XnaComposite', 'Bluetooth')) {
+        return $false
+    }
+
+    return [bool](
+        ($Device.FriendlyName -and $Device.FriendlyName -match '(?i)controller|gamepad|joystick|xbox') -or
+        ($Device.Class -eq 'HIDClass' -and $Device.InstanceId -match '^HID\\VID_057E&PID_2009\\')
+    )
+}
+
 function Show-LikelyGamepads {
     param([object[]] $Devices)
 
-    $likely = @($Devices | Where-Object {
-        $_.Class -in @('HIDClass', 'XboxComposite', 'XnaComposite', 'Bluetooth') -and
-        (
-            ($_.FriendlyName -and $_.FriendlyName -match '(?i)controller|gamepad|joystick|xbox') -or
-            ($_.Class -eq 'HIDClass' -and $_.InstanceId -match '^HID\\VID_057E&PID_2009\\')
-        )
-    })
+    $likely = @($Devices | Where-Object { Test-LikelyGamepad -Device $_ })
 
     if ($likely.Count -eq 0) {
         Write-Host 'No likely gamepad devices are currently present.'
@@ -181,13 +188,15 @@ if ($List) {
     return
 }
 
+$selectableDevices = @($presentDevices | Where-Object { Test-LikelyGamepad -Device $_ })
+
 if ($PSCmdlet.ParameterSetName -eq 'ByInstanceId') {
-    $deviceMatches = @($presentDevices | Where-Object {
+    $deviceMatches = @($selectableDevices | Where-Object {
         $_.InstanceId -eq $InstanceId
     })
 }
 else {
-    $deviceMatches = @($presentDevices | Where-Object {
+    $deviceMatches = @($selectableDevices | Where-Object {
         $friendlyNameMatches = $_.FriendlyName -and
             ([string] $_.FriendlyName).IndexOf($Name, [StringComparison]::OrdinalIgnoreCase) -ge 0
 
@@ -254,7 +263,7 @@ if ($PSCmdlet.ShouldProcess($restartInstanceId, 'Restart PnP device')) {
         Write-Warning "Device rescan failed. Exit code: $LASTEXITCODE"
     }
 
-    Write-Host 'Gamepad restart and re-enumeration completed.' -ForegroundColor Green
+    Write-Host 'PnPUtil restart and device scan completed. Check the gamepad in Windows.' -ForegroundColor Green
 }
 ```
 

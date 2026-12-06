@@ -1,15 +1,15 @@
 Title: WindowsでProコントローラー等のUSB接続を抜き差しせずリセットするPowerShell手順
 Date: 2026-11-28 21:10
-Modified: 2026-12-05
+Modified: 2026-12-07
 Category: 技術メモ
 Tags: Windows, PowerShell, PC, ゲーム, トラブルシューティング
 Slug: windows-gamepad-usb-reset-powershell
-Summary: Windows標準のGet-PnpDeviceとpnputil /restart-deviceを使い、USBハブを巻き込まずにSwitch ProコントローラーやUSBゲームパッドだけを再起動するPowerShellスクリプトと安全確認手順を解説します。
+Summary: Windows標準のGet-PnpDeviceとpnputil /restart-deviceでUSBゲームパッドの再認識を試すPowerShell手順。対象候補の確認とUSBハブの誤指定を防ぐ方法を解説します。
 en_url: en/windows-gamepad-usb-reset-powershell.html
 
-Windows PCにUSB接続したSwitch用Proコントローラーやゲームパッドの認識をリセットしたいとき、ケーブルを毎回抜き差ししなくても、Windows標準の `Get-PnpDevice` と `pnputil /restart-device` を組み合わせたPowerShellスクリプトで**コントローラー単体のUSBデバイスだけを再起動**できます。
+Windows PCにUSB接続したSwitch用Proコントローラーやゲームパッドの認識をリセットしたいとき、ケーブルを抜き差しせずにWindows標準の `Get-PnpDevice` と `pnputil /restart-device` で**対象のUSBデバイスを再起動する方法**があります。
 
-ポイントは、見つかったHIDノードから親デバイス（`DEVPKEY_Device_Parent`）をたどり、**該当機器の `USB\VID_...&PID_...` ノードだけを止めて再認識させる**ことです。`USB\ROOT_HUB` や `PCI\` コントローラーまで遡らないため、同じUSBハブにつないだキーボードやマウスを巻き込まずに済みます。
+ポイントは、見つかったHIDノードから親デバイス（`DEVPKEY_Device_Parent`）をたどり、対象の `USB\VID_...&PID_...` ノードを探すことです。`USB\ROOT_HUB` や `PCI\` コントローラーには遡らず、任意のUSBハブIDも直接指定できないようにします。掲載コードの候補選択と事前確認は模擬デバイスで検証しましたが、Switch Proコントローラー実機が再認識されるかは確認していません。
 
 ## この手順でできることと前提条件
 
@@ -33,7 +33,7 @@ Windows PCにUSB接続したSwitch用Proコントローラーやゲームパッ�
 .\reset-gamepad.ps1 -List
 ```
 
-この段階ではデバイスの再起動は一切行われません。`Status`、`Class`、`FriendlyName`、`InstanceId` が一覧で出るので、対象の `FriendlyName` や `InstanceId` を確認します。Switch ProコントローラーのUSB HIDは、表示名が `USB Input Device` のような汎用名でも一覧に含まれます。
+この段階ではデバイスの再起動は一切行われません。`Status`、`Class`、`FriendlyName`、`InstanceId` が一覧で出るので、対象の `FriendlyName` や `InstanceId` を確認します。`-InstanceId` にはこの一覧に出た候補だけを指定できます。Switch ProコントローラーのUSB HIDは、表示名が `USB Input Device` のような汎用名でも一覧に含まれます。
 
 ### 2. `-WhatIf` で再起動対象をドライラン確認する
 
@@ -64,13 +64,13 @@ PowerShellの `SupportsShouldProcess` に対応しているため、`-WhatIf` �
 .\reset-gamepad.ps1 -InstanceId "HID\VID_1234&PID_5678\..."
 ```
 
-実行に成功すると、`pnputil /restart-device` のあとに700ms待機して `pnputil /scan-devices` が走り、デバイスの再列挙まで完了します。
+`pnputil /restart-device` が成功すると、700ms待機して `pnputil /scan-devices` による再スキャンを要求します。実際にコントローラーが再認識されたかは、Windowsのデバイス一覧で確認してください。
 
 ## スクリプトに組み込んでいる安全ガード
 
 USB関連のコマンドを誤って親ノードへ適用すると、同じハブ上の入力機器まで一時切断される恐れがあります。それを避けるため、このスクリプトでは次の制限をコード側で入れています。
 
-1. **複数一致時は必ず停止する**：一致件数が0件または2件以上のときは例外を出して止まり、`-InstanceId` での単一指定を求めます。
+1. **一覧にないデバイスと複数一致時は停止する**：`-Name` と `-InstanceId` は `-List` に表示するゲームパッド候補だけを対象にします。一致件数が0件または2件以上なら停止します。USBハブのIDを直接指定しても再起動しません。
 2. **USBルートハブやPCIには遡らない**：`DEVPKEY_Device_Parent` を最大10階層までたどる間、`USB\VID_xxxx&PID_xxxx` に到達した時点で探索を打ち切り、`USB\ROOT_HUB` や `PCI\` を見つけた場合は停止します。
 3. **Switch Pro系USB HIDの補助判定**：一部のSwitch互換コントローラーはWindows上でHID側の `FriendlyName` が汎用名になるため、既定の `-Name 'Pro Controller'` 検索時のみ `HID\VID_057E&PID_2009\` も候補として拾います。
 4. **再起動要求（終了コード3010）を明示する**：`pnputil` が終了コード `3010` を返した場合は、即時再起動できずOS再起動が必要であることを警告表示します。
@@ -92,7 +92,7 @@ By default, finds one present device whose friendly name contains
 restarts that device with the Windows built-in PnPUtil command.
 
 The script deliberately refuses to continue when multiple devices match.
-It never restarts a USB hub, host controller, or PCI device.
+It rejects unlisted devices and stops before root hubs, host controllers, or PCI nodes.
 #>
 
 [CmdletBinding(DefaultParameterSetName = 'ByName', SupportsShouldProcess)]
@@ -125,16 +125,23 @@ function Get-PresentDevices {
     return @(Get-PnpDevice -PresentOnly)
 }
 
+function Test-LikelyGamepad {
+    param([Parameter(Mandatory)][object] $Device)
+
+    if ($Device.Class -notin @('HIDClass', 'XboxComposite', 'XnaComposite', 'Bluetooth')) {
+        return $false
+    }
+
+    return [bool](
+        ($Device.FriendlyName -and $Device.FriendlyName -match '(?i)controller|gamepad|joystick|xbox') -or
+        ($Device.Class -eq 'HIDClass' -and $Device.InstanceId -match '^HID\\VID_057E&PID_2009\\')
+    )
+}
+
 function Show-LikelyGamepads {
     param([object[]] $Devices)
 
-    $likely = @($Devices | Where-Object {
-        $_.Class -in @('HIDClass', 'XboxComposite', 'XnaComposite', 'Bluetooth') -and
-        (
-            ($_.FriendlyName -and $_.FriendlyName -match '(?i)controller|gamepad|joystick|xbox') -or
-            ($_.Class -eq 'HIDClass' -and $_.InstanceId -match '^HID\\VID_057E&PID_2009\\')
-        )
-    })
+    $likely = @($Devices | Where-Object { Test-LikelyGamepad -Device $_ })
 
     if ($likely.Count -eq 0) {
         Write-Host 'No likely gamepad devices are currently present.'
@@ -206,13 +213,15 @@ if ($List) {
     return
 }
 
+$selectableDevices = @($presentDevices | Where-Object { Test-LikelyGamepad -Device $_ })
+
 if ($PSCmdlet.ParameterSetName -eq 'ByInstanceId') {
-    $deviceMatches = @($presentDevices | Where-Object {
+    $deviceMatches = @($selectableDevices | Where-Object {
         $_.InstanceId -eq $InstanceId
     })
 }
 else {
-    $deviceMatches = @($presentDevices | Where-Object {
+    $deviceMatches = @($selectableDevices | Where-Object {
         $friendlyNameMatches = $_.FriendlyName -and
             ([string] $_.FriendlyName).IndexOf($Name, [StringComparison]::OrdinalIgnoreCase) -ge 0
 
@@ -279,7 +288,7 @@ if ($PSCmdlet.ShouldProcess($restartInstanceId, 'Restart PnP device')) {
         Write-Warning "Device rescan failed. Exit code: $LASTEXITCODE"
     }
 
-    Write-Host 'Gamepad restart and re-enumeration completed.' -ForegroundColor Green
+    Write-Host 'PnPUtil restart and device scan completed. Check the gamepad in Windows.' -ForegroundColor Green
 }
 ```
 
@@ -291,4 +300,4 @@ if ($PSCmdlet.ShouldProcess($restartInstanceId, 'Restart PnP device')) {
 
 ## まとめ
 
-WindowsでUSBゲームパッドやSwitch Proコントローラーを抜き差しせずにリセットしたいときは、`Get-PnpDevice` で対象を1台に絞り、`DEVPKEY_Device_Parent` から直近の `USB\VID_...&PID_...` だけを見つけて `pnputil /restart-device` を実行するのが安全です。まず `-List` と `-WhatIf` で対象を確かめてから使ってみてください。
+WindowsでUSBゲームパッドやSwitch Proコントローラーを抜き差しせずにリセットしたいときは、`-List` と `-WhatIf` で対象を確かめ、意図した機器だけに `pnputil /restart-device` を実行してください。再スキャン後にゲームパッドが使えるかも確認しましょう。
