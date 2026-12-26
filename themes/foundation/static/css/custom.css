@@ -188,6 +188,9 @@ a:hover { color: var(--accent-dark); }
 .article-affiliate a > span { display: grid; gap: 4px; font-size: .78rem; line-height: 1.5; }
 .article-affiliate small { color: var(--muted); font-size: .7rem; }
 .article-affiliate > img { grid-column: 1 / -1; }
+.article-ad { max-width: 800px; min-width: 0; margin: 28px auto 0; padding-top: 16px; border-top: 1px solid var(--line); text-align: center; }
+.article-ad > .ad-label { margin-bottom: 10px; }
+.article-ad .adsbygoogle { width: 100%; max-width: 100%; }
 .related-articles { max-width: 800px; margin: 34px auto 0; }
 .related-articles h2 { margin: 0 0 14px; font-size: 1rem; }
 .related-articles-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }

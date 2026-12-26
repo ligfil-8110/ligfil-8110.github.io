@@ -51,7 +51,7 @@ EXTRA_PATH_METADATA = {
 DEFAULT_DATE_FORMAT = "%Y年%m月%d日"
 
 # Increment when theme CSS or JavaScript changes so CDN/browser caches refresh.
-THEME_ASSET_VERSION = "20261128-seo-overhaul"
+THEME_ASSET_VERSION = "20261226-article-bottom-ad"
 
 # Generate a reader-facing map alongside Pelican's existing archive pages.
 DIRECT_TEMPLATES = ["index", "tags", "categories", "authors", "archives", "sitemap"]

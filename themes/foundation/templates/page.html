@@ -17,6 +17,17 @@
     </header>
     {% if page.image %}<figure class="article-cover"><img src="{{ SITEURL }}/{{ page.image }}" alt="{{ page.image_alt|default(page.title) }}" width="1200" height="675" fetchpriority="high"></figure>{% endif %}
     <div class="article-body">{{ page.content|replace('<img ', '<img loading="lazy" decoding="async" ') }}</div>
+    <aside class="article-ad" aria-label="Advertisement">
+        <span class="ad-label">Advertisement</span>
+        <!-- 記事下用 -->
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-8290235019998561"
+             data-ad-slot="3200087673"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </aside>
     <div class="share-row"><span>Share this article</span><a href="https://twitter.com/intent/tweet?text={{ page.title|urlencode }}&amp;url={{ SITEURL }}/{{ page.url }}" target="_blank" rel="noopener noreferrer">X</a></div>
     <nav class="post-navigation" aria-label="Article navigation">
         <a href="{{ SITEURL }}/en/"><small>Back to</small><strong>English home</strong></a>
