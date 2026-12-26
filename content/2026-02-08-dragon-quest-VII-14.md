@@ -6,6 +6,7 @@ Tags: ドラクエ, Nintendo Switch
 Slug: dq7-re-hell-armor-farming
 Image: images/dq-viire-20260114-8.jpg
 Summary: ドラクエ7リメイクでの「じごくのよろい」のレアドロップ狙い、効率的な狩り場を見つけました！地底ピラミッドB2Fが最高におすすめです。
+en_url: en/dq7-re-hate-mail-farming.html
 
 ## じごくのよろいが欲しい！
 みなさん、ドラクエ7楽しんでいますか？

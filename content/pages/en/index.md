@@ -1,8 +1,8 @@
 Title: Home
 Date: 2026-09-23 00:00
-Modified: 2026-11-28
+Modified: 2026-12-26
 Category: English
-Tags: Blog, Games, PC, Running
+Tags: Blog, Games, PC, Running, Dragon Quest
 Slug: english-home
 Summary: Game guides and impressions, PC and gadget notes, running, and everyday discoveries from Ligfil in Japan.
 Lang: en
@@ -32,9 +32,9 @@ en_home: true
         </article>
         <article class="home-pick-card">
             <span>GAMES</span>
-            <h3><a href="/dq7-re-hell-armor-farming.html">Dragon Quest VII: where I farmed Hell Armor</a></h3>
-            <p>I was hunting this rare drop for the item collector achievement and found a spot where Iziraliels always appear. The full guide is in Japanese.</p>
-            <a class="text-link" href="/dq7-re-hell-armor-farming.html">Read the Japanese article →</a>
+            <h3><a href="/en/dq7-re-hate-mail-farming.html">Dragon Quest VII Reimagined: Best Spot to Farm Hate Mail</a></h3>
+            <p>Hunting the Hate Mail rare drop from Hyperpyrexion for Heroic Hoarder? Use Whistle in the southwest corridor of Hidden Pyramid B2F.</p>
+            <a class="text-link" href="/en/dq7-re-hate-mail-farming.html">Read the guide →</a>
         </article>
         <article class="home-pick-card">
             <span>PC &amp; GADGETS</span>
@@ -48,8 +48,17 @@ en_home: true
 <div class="section-heading" id="articles"><div><span class="eyebrow">LATEST POSTS</span><h2>Latest English articles</h2></div></div>
 <div class="post-list">
     <article class="featured-post">
-        <a class="featured-image" href="/en/windows-gamepad-usb-reset-powershell.html"><img src="/images/default-eyecatch.png" alt="Reset a USB Gamepad or Switch Pro Controller on Windows with PowerShell" width="1200" height="675" fetchpriority="high"></a>
+        <a class="featured-image" href="/en/dq7-re-hate-mail-farming.html"><img src="/images/2026-02/0208/dq-viire-20260208-1.jpg" alt="Standing in the southwest corridor of Hidden Pyramid B2F in Dragon Quest VII Reimagined to farm Hyperpyrexion for Hate Mail" width="1200" height="675" fetchpriority="high"></a>
         <div class="featured-copy">
+            <div class="post-meta"><span>GAMES</span><time datetime="2026-12-26">December 26, 2026</time></div>
+            <h2><a href="/en/dq7-re-hate-mail-farming.html">Dragon Quest VII Reimagined: Best Spot to Farm Hate Mail (Hyperpyrexion Rare Drop)</a></h2>
+            <p>Looking for the Hate Mail rare drop for the Heroic Hoarder achievement? Head to the southwest area of Hidden Pyramid B2F and use Whistle to guarantee Hyperpyrexion encounters.</p>
+            <a class="text-link" href="/en/dq7-re-hate-mail-farming.html">Read the guide →</a>
+        </div>
+    </article>
+    <article class="post-card">
+        <a class="post-card-image" href="/en/windows-gamepad-usb-reset-powershell.html"><img src="/images/default-eyecatch.png" alt="Reset a USB Gamepad or Switch Pro Controller on Windows with PowerShell" width="720" height="405" loading="lazy" decoding="async"></a>
+        <div class="post-card-copy">
             <div class="post-meta"><span>TECH NOTES</span><time datetime="2026-11-28">November 28, 2026</time></div>
             <h2><a href="/en/windows-gamepad-usb-reset-powershell.html">Reset a USB Gamepad or Switch Pro Controller on Windows with PowerShell (Without Unplugging)</a></h2>
             <p>Restart only a USB-connected Switch Pro Controller or gamepad on Windows using built-in Get-PnpDevice and pnputil /restart-device without resetting USB hubs.</p>

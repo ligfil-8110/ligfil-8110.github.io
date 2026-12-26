@@ -344,6 +344,8 @@
         <div class="footer-bottom">
             {% if article and article.tags|selectattr('name', 'equalto', 'ドラクエ')|list %}
             <div class="rights-notice">このページで利用している株式会社スクウェア・エニックスを代表とする共同著作者が権利を所有する画像の転載・配布は禁止いたします。<br>© ARMOR PROJECT/BIRD STUDIO/SQUARE ENIX</div>
+            {% elif page and page.tags is defined and page.tags|selectattr('name', 'equalto', 'Dragon Quest')|list %}
+            <div class="rights-notice">Reprinting or redistributing images copyrighted by Square Enix Co., Ltd. and co-copyright holders on this page is prohibited.<br>© ARMOR PROJECT/BIRD STUDIO/SQUARE ENIX</div>
             {% endif %}
             <div>© 2026 {{ 'Ligfil' if is_english else AUTHOR }} · All rights reserved.</div>
         </div>
