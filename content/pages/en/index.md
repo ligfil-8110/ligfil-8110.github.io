@@ -1,6 +1,6 @@
 Title: Home
 Date: 2026-09-23 00:00
-Modified: 2026-12-26
+Modified: 2026-12-29
 Category: English
 Tags: Blog, Games, PC, Running, Dragon Quest
 Slug: english-home
@@ -48,8 +48,17 @@ en_home: true
 <div class="section-heading" id="articles"><div><span class="eyebrow">LATEST POSTS</span><h2>Latest English articles</h2></div></div>
 <div class="post-list">
     <article class="featured-post">
-        <a class="featured-image" href="/en/dq7-re-hate-mail-farming.html"><img src="/images/2026-02/0208/dq-viire-20260208-1.jpg" alt="Standing in the southwest corridor of Hidden Pyramid B2F in Dragon Quest VII Reimagined to farm Hyperpyrexion for Hate Mail" width="1200" height="675" fetchpriority="high"></a>
+        <a class="featured-image" href="/en/yommor-hall-effect-controller-review.html"><img src="/images/2026-12/yommor-hall-effect-controller.jpg" alt="Well-used Yommor Hall Effect Switch 2 / PC controller after over a year of daily gaming" width="1200" height="712" fetchpriority="high"></a>
         <div class="featured-copy">
+            <div class="post-meta"><span>GADGETS</span><time datetime="2026-12-29">December 29, 2026</time></div>
+            <h2><a href="/en/yommor-hall-effect-controller-review.html">One Year and ~1,000 Hours with a 1,352-Yen Hall Effect Controller: Zero Stick Drift, Zero Mushy Buttons</a></h2>
+            <p>After over a year of playing Dragon Quest titles for 2 to 3 hours every day on a 1,352-yen Yommor double Hall Effect controller, there is still zero stick drift—and it works in Xbox, USB, and Switch modes.</p>
+            <a class="text-link" href="/en/yommor-hall-effect-controller-review.html">Read the review →</a>
+        </div>
+    </article>
+    <article class="post-card">
+        <a class="post-card-image" href="/en/dq7-re-hate-mail-farming.html"><img src="/images/2026-02/0208/dq-viire-20260208-1.jpg" alt="Standing in the southwest corridor of Hidden Pyramid B2F in Dragon Quest VII Reimagined to farm Hyperpyrexion for Hate Mail" width="720" height="405" loading="lazy" decoding="async"></a>
+        <div class="post-card-copy">
             <div class="post-meta"><span>GAMES</span><time datetime="2026-12-26">December 26, 2026</time></div>
             <h2><a href="/en/dq7-re-hate-mail-farming.html">Dragon Quest VII Reimagined: Best Spot to Farm Hate Mail (Hyperpyrexion Rare Drop)</a></h2>
             <p>Looking for the Hate Mail rare drop for the Heroic Hoarder achievement? Head to the southwest area of Hidden Pyramid B2F and use Whistle to guarantee Hyperpyrexion encounters.</p>
