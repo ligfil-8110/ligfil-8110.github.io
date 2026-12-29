@@ -1,5 +1,6 @@
 Title: About Ligfil
 Date: 2026-09-23 00:00
+Modified: 2026-12-29
 Category: English pages
 Tags: About, Ligfil
 Slug: about-en
@@ -22,7 +23,7 @@ This blog uses Google AdSense and affiliate links. I don’t write as if I’ve 
 
 - **Name:** Ligfil
 - **Hobbies:** Games, running (I run 5 km about three times a week), and investing
-- **Goals:** Reach 10,000 page views a month and build 100 million yen in assets through investing
+- **Goals:** Reach 10,000 page views a month and keep growing my personal savings steadily
 
 ## Links
 
