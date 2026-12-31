@@ -27,6 +27,11 @@ Require owner action only for identity verification, new paid or contractual ser
 - Match the author's sentence rhythm and personal commentary, not just punctuation. Do not simulate their voice by mechanically adding exclamation marks, humor, or invented reactions and experiences.
 - Use descriptive Japanese titles and headings. Answer the main query early, then provide evidence, steps, caveats, and a concise conclusion.
 - Add a unique `Title`, `Date`, `Category`, `Tags`, `Slug`, and `Summary` metadata block to every article. Add `Modified` when materially updating an older article.
+- Publish every new blog article bilingually (Japanese + English) by default unless the owner explicitly requests single-language publication:
+  - Add `en_url: en/<slug>.html` to the Japanese article under `content/`.
+  - Create the matching English page under `content/pages/en/<slug>.md` with `Lang: en`, `URL: en/<slug>.html`, `Save_as: en/<slug>.html`, `ja_url: <ja-slug>.html`, `en_article: true`, and a unique `Slug: <slug>-en`.
+  - Write natural English that preserves the author's voice rather than stiff literal translation, linking to English `/en/` equivalents where available.
+  - Add the new English article to the top of `content/pages/en/index.md` as the `featured-post` (demoting the previous featured entry to a `post-card` and updating `Modified`).
 - Preserve existing public slugs. If a slug must change, implement and verify a redirect before release.
 - Link naturally to relevant existing articles. Do not create repetitive or keyword-stuffed links.
 - Consolidate overlapping thin posts when this improves usefulness, preserving indexed URLs with redirects or canonicals.
@@ -61,11 +66,11 @@ For every material content or template change:
 1. Build with the production configuration using a disposable content/output location when possible.
 2. Confirm the build reports no missing metadata or template errors.
 3. Check changed pages at mobile and desktop widths.
-4. Verify internal links, local images, canonical URLs, page titles, descriptions, and relevant structured data.
+4. Verify internal links, local images, canonical URLs, hreflang and JA/EN language links, page titles, descriptions, and relevant structured data.
 5. Confirm AdSense, GA4, affiliate markup, `ads.txt`, sitemap, and policy links remain present where intended.
 6. Confirm game copyright notices appear only on relevant pages.
 7. Review `git diff` and do not commit generated or unrelated files accidentally.
-8. After deployment, smoke-test the public home page, changed URLs, `/ads.txt`, and `/sitemap.xml`.
+8. After deployment, smoke-test the public home page, changed URLs (including `/en/` pages when updated), `/ads.txt`, and `/sitemap.xml`.
 
 # Measurement and iteration
 

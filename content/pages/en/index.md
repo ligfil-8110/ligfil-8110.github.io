@@ -1,6 +1,6 @@
 Title: Home
 Date: 2026-09-23 00:00
-Modified: 2026-12-29
+Modified: 2027-01-01
 Category: English
 Tags: Blog, Games, PC, Running, Dragon Quest
 Slug: english-home
@@ -48,8 +48,17 @@ en_home: true
 <div class="section-heading" id="articles"><div><span class="eyebrow">LATEST POSTS</span><h2>Latest English articles</h2></div></div>
 <div class="post-list">
     <article class="featured-post">
-        <a class="featured-image" href="/en/yommor-hall-effect-controller-review.html"><img src="/images/2026-12/yommor-hall-effect-controller.jpg" alt="Well-used Yommor Hall Effect Switch 2 / PC controller after over a year of daily gaming" width="1200" height="712" fetchpriority="high"></a>
+        <a class="featured-image" href="/en/new-year-2027-goal-100-posts.html"><img src="/images/default-eyecatch.png" alt="Happy New Year 2027! My Goal This Year: Publish 100+ Blog Posts" width="1200" height="675" fetchpriority="high"></a>
         <div class="featured-copy">
+            <div class="post-meta"><span>PERSONAL UPDATES</span><time datetime="2027-01-01">January 1, 2027</time></div>
+            <h2><a href="/en/new-year-2027-goal-100-posts.html">Happy New Year 2027! My Goal This Year: Publish 100+ Blog Posts</a></h2>
+            <p>Almost one year after launching this blog in January 2026, my goal for 2027 is to publish 100+ articles—aiming for a steady pace of two posts a week in both Japanese and English.</p>
+            <a class="text-link" href="/en/new-year-2027-goal-100-posts.html">Read the post →</a>
+        </div>
+    </article>
+    <article class="post-card">
+        <a class="post-card-image" href="/en/yommor-hall-effect-controller-review.html"><img src="/images/2026-12/yommor-hall-effect-controller.jpg" alt="Well-used Yommor Hall Effect Switch 2 / PC controller after over a year of daily gaming" width="720" height="427" loading="lazy" decoding="async"></a>
+        <div class="post-card-copy">
             <div class="post-meta"><span>GADGETS</span><time datetime="2026-12-29">December 29, 2026</time></div>
             <h2><a href="/en/yommor-hall-effect-controller-review.html">One Year and ~1,000 Hours with a 1,352-Yen Hall Effect Controller: Zero Stick Drift, Zero Mushy Buttons</a></h2>
             <p>After over a year of playing Dragon Quest titles for 2 to 3 hours every day on a 1,352-yen Yommor double Hall Effect controller, there is still zero stick drift—and it works in Xbox, USB, and Switch modes.</p>
